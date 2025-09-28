@@ -11,13 +11,15 @@ import edu3431.matiukhin.softwaresecurity1.request.CreateProductRequest;
 import edu3431.matiukhin.softwaresecurity1.request.ProductRequest;
 import edu3431.matiukhin.softwaresecurity1.request.UpdateProductRequest;
 import edu3431.matiukhin.softwaresecurity1.service.ProductService;
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 
-@RequiredArgsConstructor
+
+@AllArgsConstructor
 @RestController
 @RequestMapping({"/api/v1/products"})
 public class ProductRestController {
