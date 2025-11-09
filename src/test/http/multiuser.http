@@ -1,0 +1,57 @@
+PUT http://localhost:8080/api/v1/products/update_product
+Authorization: Basic c3VwZXJ1c2VyOnN1cGVydXNlcg==
+
+Content-Type: application/json
+{
+  "id": "2",
+  "category": "Smartphones and mobile phones",
+  "type": "Smartphone",
+  "name": "Redmi Note 5A",
+  "price": 4444,
+  "code": "00001",
+  "description": "Made in China, updated version"
+}
+
+####
+DELETE http://localhost:8080/api/v1/products/superuser/delete_product/1
+Authorization: Basic c3VwZXJ1c2VyOnN1cGVydXNlcg==
+
+####
+
+POST http://localhost:8080/api/v1/products/users/1/role
+Authorization: Basic YWRtaW46YWRtaW4=
+
+
+####
+PUT http://localhost:8080/api/v1/products/superuser/users/1/block
+Authorization: Basic c3VwZXJ1c2VyOnN1cGVydXNlcg==
+
+
+####
+PUT http://localhost:8080/api/v1/products/superuser/users/1/unblock
+Authorization: Basic c3VwZXJ1c2VyOnN1cGVydXNlcg==
+###
+
+
+
+
+
+####
+GET http://localhost:8080/api/v1/products/hello/user
+Authorization: dXNlcjp1c2Vy
+####
+GET http://localhost:8080/api/v1/products/hello/admin
+Authorization: Basic YWRtaW46YWRtaW4=
+####
+GET http://localhost:8080/api/v1/products/hello/superuser
+Authorization: c3VwZXJ1c2VyOnN1cGVydXNlcg==
+
+
+####
+GET http://localhost:8080/api/v1/products
+
+####
+GET http://localhost:8080/api/v1/products/1
+
+
+
