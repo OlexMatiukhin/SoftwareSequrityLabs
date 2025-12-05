@@ -6,8 +6,10 @@ package edu3431.matiukhin.softwaresecurity1.config;/*
 @since 08.11.2025 - 01 - 17
 */
 
+import org.springframework.aop.Advisor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -23,6 +25,10 @@ import  org.springframework.security.core.userdetails.UserDetails;
 
 public class SecurityConfig {
 
+
+    public static Advisor preAuthorizeMethodInterceptor(){
+        return AuthorizationManagerBeforeMethodInterceptor.preAuthorize();
+    }
     @Bean
     public static PasswordEncoder passwordEncoder (){
         return  new BCryptPasswordEncoder();
@@ -31,7 +37,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(req -> req.requestMatchers("/index.html").permitAll()
                 .requestMatchers("/index.html").permitAll()
-                .requestMatchers("/api/v1/products", "/api/v1/products/{id}").permitAll()
+                /*.requestMatchers("/api/v1/products", "/api/v1/products/{id}").permitAll()
 
                 // Admin + Superuser
                 .requestMatchers("/api/v1/products/create_product",
@@ -46,7 +52,7 @@ public class SecurityConfig {
                 // Role-specific hello
                 .requestMatchers("/api/v1/products/hello/admin").hasRole("ADMIN")
                 .requestMatchers("/api/v1/products/hello/user").hasRole("USER")
-                .requestMatchers("/api/v1/products/hello/superuser").hasRole("SUPERUSER")
+                .requestMatchers("/api/v1/products/hello/superuser").hasRole("SUPERUSER")*/
 
 
 
