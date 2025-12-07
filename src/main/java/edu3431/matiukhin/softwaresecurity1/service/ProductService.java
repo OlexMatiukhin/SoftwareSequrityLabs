@@ -38,18 +38,7 @@ public class ProductService {
 
     // Optional hardcoded items for testing
     public List<Product> items = new ArrayList();
-    {
-        Product item1=new Product("1", "Smartphones and mobile phones", "Smartphone", "Redmi Note 5A", 3333, "00001", "Made in China.");
-        Product item2=new Product("2", "Furniture", "Office chair", "Art Metal Furniture A-36 black", 4444, "00002", "Just usual office chair");
-        Product item3=new Product("3", "Large household appliances", "Fridges", "MPM MPM-46-CJ-01", 3333, "00003", "Refrigerator with freezer compartment");
-        item1.setCreateDate(LocalDateTime.now());
-        item2.setCreateDate(LocalDateTime.now());
-        item3.setCreateDate(LocalDateTime.now());
-        items.add(item1);
-        items.add(item2);
-        items.add(item3);
-
-    }
+    
 
     @PostConstruct
     public void init() {

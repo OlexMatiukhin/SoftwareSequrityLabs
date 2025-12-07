@@ -5,12 +5,14 @@ package edu3431.matiukhin.softwaresecurity1.config;/*
 @version 1.0.0
 @since 08.11.2025 - 01 - 17
 */
-
 import org.springframework.aop.Advisor;
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Role;
 import org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -22,23 +24,29 @@ import org.springframework.security.web.SecurityFilterChain;
 import  org.springframework.security.core.userdetails.UserDetails;
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity(prePostEnabled = true)
+
+
 
 public class SecurityConfig {
 
 
-    public static Advisor preAuthorizeMethodInterceptor(){
+    @Bean
+    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
+    public static Advisor preAuthorizeMethodInterceptor() {
         return AuthorizationManagerBeforeMethodInterceptor.preAuthorize();
     }
     @Bean
     public static PasswordEncoder passwordEncoder (){
         return  new BCryptPasswordEncoder();
     }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(req -> req.requestMatchers("/index.html").permitAll()
                 .requestMatchers("/index.html").permitAll()
-                /*.requestMatchers("/api/v1/products", "/api/v1/products/{id}").permitAll()
-
+                .requestMatchers("/api/v1/products").permitAll()
+                /*
                 // Admin + Superuser
                 .requestMatchers("/api/v1/products/create_product",
                         "/api/v1/products/update_product",

@@ -20,6 +20,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
+
 @RequestMapping({"/api/v1/products"})
 public class ProductRestController {
     private final ProductService itemService;
@@ -38,7 +39,7 @@ public class ProductRestController {
 
     //2 Permited to Admin and supersuser
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPERUSER')")
-    @PostMapping ("/create_prouduct")
+    @PostMapping ("/create_product")
     public ProductRequest createItem(@RequestBody CreateProductRequest item) {
         return this.itemService.createItem(item);
     }
@@ -53,7 +54,7 @@ public class ProductRestController {
 
     //4 Permited to Superuser only
     @PreAuthorize("hasRole('SUPERUSER')")
-    @DeleteMapping({"delte_product/{id}"})
+    @DeleteMapping({"/delte_product/{id}"})
     public void deleteItem(@PathVariable String id) {
         this.itemService.deleteById(id);
     }
