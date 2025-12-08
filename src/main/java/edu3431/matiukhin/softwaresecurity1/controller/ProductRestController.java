@@ -24,7 +24,7 @@ import java.util.List;
 public class ProductRestController {
     private final ProductService itemService;
 
-   //1 Permited to ALL
+    //1 Permited to ALL
     @GetMapping
     public List<ProductRequest> getAllItems() {
         return this.itemService.getAll();
